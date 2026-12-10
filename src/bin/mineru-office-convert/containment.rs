@@ -50,7 +50,7 @@ impl Drop for Job {
 
 #[cfg(windows)]
 impl Job {
-    fn finish(self) {
+    pub(super) fn finish(self) {
         // Keep the sole KILL_ON_JOB_CLOSE handle open until process teardown. Closing it after a
         // successful conversion would terminate this helper before it can return to its parent.
         std::mem::forget(self);
