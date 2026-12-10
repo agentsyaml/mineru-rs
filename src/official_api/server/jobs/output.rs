@@ -3,7 +3,7 @@ use crate::official_api::wire::{
     FileObjectModel, FileParseInfo, FilePurpose, TaskFileState, TaskStatus,
 };
 
-/// Compose the requested 4.2.3 formats and publish one downloadable file under
+/// Compose the requested 4.4.3 formats and publish one downloadable file under
 /// the task file identity the client already knows.
 pub(crate) async fn publish_result(
     s: &ServiceInner,

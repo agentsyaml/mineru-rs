@@ -1,16 +1,21 @@
 # Opt-in official-v1 HTTP API
 
-This guide describes the opt-in MinerU 4.2.3 task API in `mineru-api`. It
+This guide describes the opt-in MinerU 4.4.3 task API in `mineru-api`. It
 replicates the route set, request bodies, response bodies, status codes, and
 error envelope of the upstream parse server. The
 [compatibility matrix](compatibility.md#route-and-format-matrix) compares it with
 the CLI and SDK. This API returns requested artifacts, not an in-memory SDK
 `OfficialResult`.
 
-Tasks use the separately installed MinerU 4.2.3 / DocVortex 0.6.24 Python
+Tasks use the separately installed MinerU 4.4.3 / DocVortex 0.8.6 Python
 worker (Python 3.11–3.14); the server never performs local model inference. The
 exact upstream tuple, including wheel digests, is recorded in
 [`upstream-baseline.json`](upstream-baseline.json).
+
+The Rust engine does not implement upstream 4.4.3 long-page pagination, so a
+`default` archive from this server never contains `pagination/source.pdf` or
+`pagination/plan.json`. A client that requires those attachments must run the
+official worker through the upstream CLI or API server.
 
 ## Enablement and trusted runtime
 
@@ -20,7 +25,7 @@ listener. Example, using actual startup flags:
 
 ```sh
 mineru-api --host 127.0.0.1 --port 8000 --official-api \
-  --official-python /opt/mineru-4.2.3/bin/python \
+  --official-python /opt/mineru-4.4.3/bin/python \
   --official-worker-mode persistent --official-timeout-secs 600
 ```
 

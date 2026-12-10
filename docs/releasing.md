@@ -45,6 +45,8 @@ the local dependency source records and constraints.
    `bindings/node/package-lock.json`, and the expected version constants in
    maintained `bindings/node/index.js` to stable `X.Y.Z`. Python wheel version
    is derived from the workspace; do not edit separate Python version metadata.
+   Bump the `@alexsun-top/mineru` range and its `npm view` line in
+   `examples/node-pnpm/` to the same `X.Y.Z`.
    Add `docs/releases/X.Y.Z.md` describing user-visible changes.
    Verify root package and target identities:
 

@@ -89,7 +89,7 @@ jobs:
       - name: Check formatting
         run: cargo +1.92.0 fmt --all -- --check
       - name: Test official worker Python shim
-        # The shell fakes in tests/mineru_cli.rs keep Rust<->shim frames honest;
+        # The shell fakes in tests/mineru_cli/ keep Rust<->shim frames honest;
         # this suite covers the shim's own validators and env handling.
         run: python3 -m unittest discover -s python -p 'test_*.py'
       - name: Test root package
@@ -100,15 +100,15 @@ jobs:
       - name: Run hermetic API process end-to-end tests
         run: |
           for test_name in \
-            help_health_cwd_and_eof \
-            invalid_log_level_exits_before_bind_or_output \
-            public_bind_matrix \
-            sigint_exits_while_stdin_watcher_is_blocked \
-            active_worker_drains_before_exit
+            lifecycle::help_health_cwd_and_eof \
+            lifecycle::invalid_log_level_exits_before_bind_or_output \
+            lifecycle::public_bind_matrix \
+            signals::sigint_exits_while_stdin_watcher_is_blocked \
+            drain::active_worker_drains_before_exit
           do
             cargo +1.92.0 test --locked -p mineru --test mineru_api_server -- --exact "$test_name" --ignored --test-threads=1
           done
-          cargo +1.92.0 test --locked -p mineru --features office --test mineru_api_server -- --exact canonical_client_consumes_real_api_server_zip_and_publishes_layout --ignored --test-threads=1
+          cargo +1.92.0 test --locked -p mineru --features office --test mineru_api_server -- --exact client_e2e::canonical_client_consumes_real_api_server_zip_and_publishes_layout --ignored --test-threads=1
           cargo +1.92.0 test --locked -p mineru --features office --test office_convert_helper -- --exact helper_converts_self_authored_docx_pptx_and_xlsx --ignored --test-threads=1
       - name: Check root package without default features
         run: cargo +1.92.0 check --locked -p mineru --all-targets --no-default-features

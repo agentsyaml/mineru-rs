@@ -40,7 +40,7 @@ pub enum OfficialApiError {
 
 pub type OfficialApiResult<T> = Result<T, OfficialApiError>;
 
-/// `TASK_OUTPUT_FORMATS`: the formats the 4.2.3 task API composes.
+/// `TASK_OUTPUT_FORMATS`: the formats the 4.4.3 task API composes.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum OfficialOutputFormat {

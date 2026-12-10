@@ -4,7 +4,7 @@ use std::{path::PathBuf, time::Duration};
 
 #[derive(Args, Default)]
 pub(super) struct OfficialArgs {
-    /// Enable the official MinerU4.2.3 task/files API.
+    /// Enable the official MinerU4.4.3 task/files API.
     #[arg(long)]
     official_api: bool,
     /// Trusted Python executable (absolute path to an existing file).

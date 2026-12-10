@@ -50,11 +50,11 @@ path = "src/bin/mineru.rs"
 # The HTTP API server binary; the only API server.
 [[bin]]
 name = "mineru-api"
-path = "src/bin/mineru-api.rs"
+path = "src/bin/mineru-api/main.rs"
 
 [[bin]]
 name = "mineru-office-convert"
-path = "src/bin/mineru-office-convert.rs"
+path = "src/bin/mineru-office-convert/main.rs"
 # No required-features: Cargo requires ALL listed features (AND), which would
 # break `--features office` alone and `--features legacy-office` alone. The
 # helper always builds and gates its branches with cfg(feature=...).
@@ -128,7 +128,7 @@ exclude = [
 resolver = "3"
 
 [workspace.package]
-version = "0.5.0"
+version = "0.6.0"
 edition = "2024"
 rust-version = "1.92"
 license = "MIT OR Apache-2.0"

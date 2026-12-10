@@ -76,7 +76,7 @@ async fn completed_task(State(state): State<Wire>) -> Json<Value> {
             "status": "completed",
             "bytes": 3,
             "result_url": "/v1/files/file-1/content",
-            "parse": {"tier": "flash", "duration_ms": 5, "parser_version": "4.2.3"}
+            "parse": {"tier": "flash", "duration_ms": 5, "parser_version": "4.4.3"}
         }]
     }))
 }

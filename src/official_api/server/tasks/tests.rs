@@ -91,7 +91,7 @@ async fn detail_reports_progress_start_and_result_url() {
     done.parse = Some(FileParseInfo {
         tier: Tier::Flash,
         duration_ms: Some(4000),
-        parser_version: Some("4.2.3".into()),
+        parser_version: Some("4.4.3".into()),
     });
     let mut failed = file("file_b", "b.pdf", TaskFileState::Failed);
     failed.started_at = Some("2026-01-01T00:00:02Z".into());

@@ -149,7 +149,7 @@ mod tests {
     fn health_and_error_envelope_are_official_v1() {
         let health = serde_json::to_value(Health::default()).unwrap();
         assert_eq!(health["status"], "ok");
-        assert_eq!(health["version"], "4.2.3");
+        assert_eq!(health["version"], "4.4.3");
         assert_eq!(
             health["features"]["task_output_formats"],
             json!(["default", "docx", "html", "latex"])

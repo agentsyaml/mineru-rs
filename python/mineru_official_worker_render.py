@@ -1,4 +1,4 @@
-"""Exact, callable-free renderer option mapping for MinerU 4.2.3."""
+"""Exact, callable-free renderer option mapping for MinerU 4.4.3."""
 
 from __future__ import annotations
 

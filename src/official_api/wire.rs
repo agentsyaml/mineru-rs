@@ -1,4 +1,4 @@
-//! Strict wire DTOs for the official MinerU 4.2.3 task API.
+//! Strict wire DTOs for the official MinerU 4.4.3 task API.
 //!
 //! The upstream contract is published as Pydantic models in
 //! `mineru/tasks/contracts.py`, `mineru/task_types.py`, and

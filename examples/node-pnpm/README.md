@@ -1,11 +1,11 @@
 # Node.js example (pnpm)
 
 Requires Node.js 18+ and a MinerU-compatible VLM endpoint. This example's
-`package.json` requires `@alexsun-top/mineru` `^0.3.1`. Check that exact
+`package.json` requires `@alexsun-top/mineru` `^0.6.0`. Check that exact
 version is available before installing the project dependency:
 
 ```sh
-npm view @alexsun-top/mineru@0.3.1 version
+npm view @alexsun-top/mineru@0.6.0 version
 ```
 
 The checkout version does not establish registry or release availability. For

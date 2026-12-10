@@ -1,4 +1,4 @@
-//! MinerU 4.2.3 task surface: JSON task creation, per-file uploads, task
+//! MinerU 4.4.3 task surface: JSON task creation, per-file uploads, task
 //! detail and cancellation receipts.
 use super::{
     jobs,

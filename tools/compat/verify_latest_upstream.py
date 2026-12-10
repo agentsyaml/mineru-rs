@@ -24,9 +24,9 @@ from typing import Any
 sys.dont_write_bytecode = True
 
 EXPECTED = {
-    "mineru": "4.2.3",
-    "docvortex": "0.6.24",
-    "mineru-vl-utils": "2.0.9",
+    "mineru": "4.4.3",
+    "docvortex": "0.8.6",
+    "mineru-vl-utils": "2.0.10",
 }
 PYTHON_DIR = Path(__file__).resolve().parents[2] / "python"
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -66,7 +66,7 @@ def _prepare_oracle(paths: list[Path]) -> dict[str, Any]:
     if versions != EXPECTED:
         raise RuntimeError(f"oracle versions differ: expected {EXPECTED}, found {versions}")
     if not ((3, 11) <= sys.version_info[:2] < (3, 15)):
-        raise RuntimeError(f"DocVortex 0.6 oracle requires Python 3.11-3.14, found {sys.version}")
+        raise RuntimeError(f"DocVortex 0.8 oracle requires Python 3.11-3.14, found {sys.version}")
     modules = {
         "mineru": "mineru.parser",
         "docvortex": "docvortex",

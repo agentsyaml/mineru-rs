@@ -50,7 +50,7 @@ async fn official_v1_task_upload_results_and_leases_with_real_worker() {
         .json()
         .await
         .unwrap();
-    assert_eq!(health["version"], "4.2.3");
+    assert_eq!(health["version"], "4.4.3");
     reject_unsafe_task(&client, &base).await;
     let csv = b"name,score\nAda,99\n";
     let created: Value = client
@@ -142,7 +142,7 @@ async fn official_v1_task_upload_results_and_leases_with_real_worker() {
     let file = &state["files"][0];
     assert_eq!(file["status"], "completed");
     assert_eq!(file["parse"]["tier"], "flash");
-    assert_eq!(file["parse"]["parser_version"], "4.2.3");
+    assert_eq!(file["parse"]["parser_version"], "4.4.3");
     let result_url = file["result_url"].as_str().unwrap();
     let response = client
         .get(link(&base, result_url))

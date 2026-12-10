@@ -5,13 +5,13 @@
 | Surface | Upstream/runtime | Inputs and behavior | Outputs |
 | --- | --- | --- | --- |
 | CLI `vlm-http-client` (default) | MinerU 3.4.5 VLM protocol; external OpenAI-compatible service | PDF and eight image formats; raw local layout API is separate and not integrated | Existing MinerU-style result tree |
-| CLI `hybrid-http-client` | Official MinerU 4.2.3 worker; external Python 3.11–3.14 environment | Direct mode only; PDF and eight image formats | `{stem}/hybrid-v4/` official bundle |
+| CLI `hybrid-http-client` | Official MinerU 4.4.3 worker; external Python 3.11–3.14 environment | Direct mode only; PDF and eight image formats | `{stem}/hybrid-v4/` official bundle |
 | CLI `--backend local` | Rust text extraction; requires the `legacy-office` build feature | Legacy Office formats and clean text PDFs | Markdown only |
-| Rich Rust/Python/Node SDK | Rust-native CSV/TSV; checked-in worker contract MinerU 4.2.3 / DocVortex 0.6.24 | 28 extensions; native formats require `flash` | Owned results; CSV/TSV render to Markdown or structured content only |
-| Official-v1 HTTP API | Rust-native CSV/TSV; checked-in worker contract MinerU 4.2.3 / DocVortex 0.6.24 | Task API; PDF, images, and native formats; native requires `flash` | One artifact per file: `default` archive, DOCX, HTML, or LaTeX |
+| Rich Rust/Python/Node SDK | Rust-native CSV/TSV; checked-in worker contract MinerU 4.4.3 / DocVortex 0.8.6 | 28 extensions; native formats require `flash` | Owned results; CSV/TSV render to Markdown or structured content only |
+| Official-v1 HTTP API | Rust-native CSV/TSV; checked-in worker contract MinerU 4.4.3 / DocVortex 0.8.6 | Task API; PDF, images, and native formats; native requires `flash` | One artifact per file: `default` archive, DOCX, HTML, or LaTeX |
 | Existing legacy bindings/API | MinerU 3.4.5 VLM behavior | Existing input and option contract | Existing output tree or Markdown/warnings |
 
-The 3.4.5 VLM and 4.2.3 official worker are separate routes. The latter's
+The 3.4.5 VLM and 4.4.3 official worker are separate routes. The latter's
 format support does not widen the former. See the [SDK guide](official-sdk.md)
 and [HTTP guide](official-http.md) for their own option and result contracts.
 
@@ -33,15 +33,15 @@ The bundled Compose image `alexsuntop/mineru:3.4.2` is a separate provider-image
 baseline. The MinerU 3.4.5 version above is the VLM protocol baseline for this
 compatibility contract, not a Compose image-tag requirement.
 
-### MinerU 4.2.3 direct Hybrid
+### MinerU 4.4.3 direct Hybrid
 
-Direct `hybrid-http-client` is a separate, pinned boundary for the MinerU 4.2.3
-release (tag `mineru-4.2.3-released`, commit
-`cba4f4dad1c386f13065be832e3321cb0d1ae095`). Install with
-`python -m pip install mineru==4.2.3`. Upstream requires Python >=3.11,<3.15 and declares
-`docvortex>=0.6.24,<0.7` and `mineru-vl-utils>=2.0.9,<3`. The confirmed wheel
-`mineru-4.2.3-py3-none-any.whl` has SHA256
-`d73e1e01deef1cee569674e7dcb322c65b6e5be1ab5c8031bbe3cbd9a022fa9b`. Python, MinerU,
+Direct `hybrid-http-client` is a separate, pinned boundary for the MinerU 4.4.3
+release (tag `mineru-4.4.3-released`, commit
+`364d82da29bd667b0f6020d13357bf868c7f68fb`). Install with
+`python -m pip install mineru==4.4.3`. Upstream requires Python >=3.11,<3.15 and declares
+`docvortex>=0.8.6,<0.9` and `mineru-vl-utils>=2.0.9,<3`. The confirmed wheel
+`mineru-4.4.3-py3-none-any.whl` has SHA256
+`9f6af9eed01244585758aa3164b6151240e5f56a6b3499161ca87ba008a83a5c`. Python, MinerU,
 and model assets are not bundled. When no worker mode is specified, selection is
 automatic after input preflight: one runnable document invokes the official
 `mineru.parser.parse_async` entrypoint in one fresh subprocess, while multiple runnable
@@ -98,27 +98,40 @@ atomic publication. It contains `markdown.md`, `middle_json.json`,
 It is never sent through the MinerU 3.4.5 builders, `official_route`, Office
 conversion, or the project-private AnyDoc lane. API Hybrid remains fail-closed.
 
+Upstream 4.4.3 enables long-page pagination by default
+(`MINERU_LONG_PAGE_PAGINATION`, `MINERU_LONG_PAGE_MAX_HEIGHT_PX`). The worker
+boundary inherits it: middle JSON then describes the paginated PDF, and a
+non-paginated image input records `mineru_single_page_image_plan` in
+`extensions`. `ParseResult.save` still writes only the three text files and
+`images/`, so `pagination/source.pdf` and `pagination/plan.json` belong to the
+upstream task API and CLI, not to this worker bundle.
+
 ### Latest upstream reference and rich SDK / official HTTP API
 
-As of 2026-11-18, the latest upstream reference tuple is MinerU 4.2.3,
-DocVortex 0.6.24, and mineru-vl-utils 2.0.9. Exact commits, wheel hashes,
+As of 2026-12-08, the latest upstream reference tuple is MinerU 4.4.3,
+DocVortex 0.8.6, and mineru-vl-utils 2.0.10. Exact commits, wheel hashes,
 platform wheel availability, and the scope of the model-free check are recorded
-in [`upstream-baseline.json`](upstream-baseline.json). DocVortex 0.6.24 wheels
+in [`upstream-baseline.json`](upstream-baseline.json). DocVortex 0.8.6 wheels
 cover Linux x86-64/ARM64, Windows x86-64/ARM64, and macOS ARM64 (macOS 14+);
 there is no macOS Intel wheel or source distribution. Its Python range is
 3.11–3.14. These upstream wheel facts do not narrow this project's Rust or
 binding host-platform support.
 
-This synchronization was verified by wheel digests and a source diff, not by a
-fresh model-free run. `mineru.parser.parse` and `parse_async` keep their
-signature and defaults, and `ParseResult.save` writes the same three text files
-and assets as before. The only removal is the optional `model_output.json`
-emitted when the upstream result carried model output, which this worker never
-sets. MinerU 4.2.3 pins `docvortex<0.7,>=0.6.24` and
-`mineru-vl-utils<3,>=2.0.9`, so the three versions move together.
+This synchronization was verified by wheel digests, a source diff, and a fresh
+model-free run of `tools/compat/verify_latest_upstream.py` against the unpacked
+4.4.3 tuple. `mineru.parser.parse` and `parse_async` keep their signature and
+defaults, `ParseResult.save` writes the same three text files and assets as
+before, and the `/file_parse` request and task wire models are unchanged.
+Additions the worker boundary now tolerates: `ParseResult` carries optional
+`derived_pdf_bytes`, `pagination_plan_json`, and `pagination_plan_sha256`;
+non-paginated image inputs record `mineru_single_page_image_plan` in middle-JSON
+`extensions`; and the default task output adds `pagination/source.pdf` plus
+`pagination/plan.json` when long-page pagination applies. MinerU 4.4.3 pins
+`docvortex<0.9,>=0.8.6` and `mineru-vl-utils<3,>=2.0.9`, so the three versions
+move together.
 
-The checked-in rich worker compatibility contract is MinerU 4.2.3 /
-DocVortex 0.6.24. The official worker refuses to start when the installed
+The checked-in rich worker compatibility contract is MinerU 4.4.3 /
+DocVortex 0.8.6. The official worker refuses to start when the installed
 `mineru` distribution reports a different version, so an environment holding
 4.0.12 or 4.1.x fails closed instead of running untested code.
 
@@ -126,7 +139,7 @@ The Rust `official` module and Python/Node rich binding surfaces accept the 28
 extensions listed in the [official SDK guide](official-sdk.md); 19 native
 formats require tier `flash`, while PDF and eight image formats support all
 four tiers. CSV and TSV currently parse natively in Rust; all other formats use
-the external MinerU 4.2.3 / DocVortex 0.6.24 worker (Python 3.11–3.14). CSV/TSV
+the external MinerU 4.4.3 / DocVortex 0.8.6 worker (Python 3.11–3.14). CSV/TSV
 support UTF-8 with an optional BOM, Markdown and structured-content rendering,
 and restoration of their own middle JSON; other render targets are unsupported.
 This is a phased migration, not a fully native implementation. The Python
@@ -165,7 +178,7 @@ priorities should construct them per request instead.
 
 The source-audited MinerU 3.4.5 CLI baseline is recorded in
 `tests/fixtures/official/mineru_3.4.5_cli_contract.json` and
-`tests/official_cli_contract.rs`. The current Rust CLI is not a full drop-in
+`tests/official_cli_contract/`. The current Rust CLI is not a full drop-in
 replacement for MinerU 3.4.5.
 
 This compatibility declaration covers OpenAI-compatible VLM HTTP transport for
@@ -175,7 +188,7 @@ and any general or full MinerU 3.4.5 compatibility claim.
 
 The `hybrid-http-client` token is not an alias for `vlm-http-client`, and it
 does not invoke the project-private AnyDoc native lane. Direct mode uses the
-official 4.2.3 worker; API mode remains explicitly unsupported. The default
+official 4.4.3 worker; API mode remains explicitly unsupported. The default
 `vlm-http-client` remains the existing 3.4.5 VLM-only path.
 
 Validation is semantic and structural only. It never promises byte-identical
@@ -240,7 +253,7 @@ network or an authenticated reverse proxy because the API has no built-in
 authentication or task ownership isolation.
 
 The release workflow builds binaries with `office,legacy-office`, but the stock image
-contains Rust binaries only: no Python, `mineru==4.2.3`, or model assets.
+contains Rust binaries only: no Python, `mineru==4.4.3`, or model assets.
 Direct official Hybrid therefore needs a separately prepared environment
 explicitly supplied to the image, and API Hybrid remains fail-closed. This
 container boundary adds no compatibility claim beyond the protocol scope above.
@@ -259,7 +272,7 @@ complex-layout, low-confidence, empty, and low-quality inputs rather than
 fabricating official output. Accepted output is only
 `{stem}/native/{stem}.md`; it contains no `document.json`, `middle.json`,
 `content-list`, preview, or assets. Native local PDF page selection is not
-supported. This lane is not the official MinerU `hybrid-engine` or the 4.2.3
+supported. This lane is not the official MinerU `hybrid-engine` or the 4.4.3
 local-model worker.
 
 ## Legacy office formats (`.doc`/`.ppt`/`.xls`/`.odt`/`.rtf`/`.epub`/`.ods`/`.odp`/`.csv`)

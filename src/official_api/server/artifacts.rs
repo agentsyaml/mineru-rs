@@ -1,4 +1,4 @@
-//! Task output composition for the 4.2.3 formats.
+//! Task output composition for the 4.4.3 formats.
 //!
 //! Mirrors upstream `build_task_output`: `default` materializes the three text
 //! artifacts, `docx`/`html`/`latex` render documents, a single docx-or-html
