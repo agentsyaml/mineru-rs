@@ -38,7 +38,7 @@ pub(super) fn clamp_limit(existing: libc::rlimit, requested: libc::rlim_t) -> li
 }
 
 #[cfg(windows)]
-struct Job(windows_sys::Win32::Foundation::HANDLE);
+pub(super) struct Job(windows_sys::Win32::Foundation::HANDLE);
 
 #[cfg(windows)]
 impl Drop for Job {

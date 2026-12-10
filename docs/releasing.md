@@ -101,6 +101,26 @@ python3 .github/scripts/container_smoke.py --self-check
    separately requires a completed successful **push** CI run for exactly that
    commit and branch. Do not dispatch from a branch or an unverified SHA.
 
+### Windows-only code paths cannot be built on this host
+
+`#[cfg(windows)]` code has no local compile evidence on macOS or Linux. Adding
+the `x86_64-pc-windows-msvc` target is not enough: the C dependencies
+(`aws-lc-sys` through `reqwest`/`rustls`) compile against the Windows SDK, so
+`cargo check --target x86_64-pc-windows-msvc` stops inside a C build script with
+`windows.h: file not found` before it reaches this crate.
+
+Therefore:
+
+- The `windows-path-safety-msrv` CI job is the only compile evidence for those
+  paths. Before dispatching a release, the Windows job on the release commit
+  must be green; a green macOS/Linux run says nothing about it.
+- When a change touches `#[cfg(windows)]` code, push it to a branch and start
+  CI there first instead of pushing straight to `main`.
+- Review the visibility by hand. An item that the parent module uses needs
+  `pub(super)`, and so does every type in its signature; moving `#[cfg(windows)]`
+  items into a submodule turns a previously parent-visible item into a
+  private one, which fails only on Windows.
+
 For a fuller local binding preflight, build/install the Python wheel and run
 `python -m unittest discover -s bindings/python/tests -p 'test_*.py'`; in
 `bindings/node`, run `npm ci`, `npm run build`, and `npm test`. `index.js` is
