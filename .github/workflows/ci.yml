@@ -44,6 +44,12 @@ jobs:
           python3 tools/compat/verify_latest_upstream.py --self-test
           python3 .github/scripts/source_snapshot.py self-test
           python3 .github/scripts/test_source_snapshot.py
+      - name: Check module visibility
+        # Early warning for `private_interfaces`, which rustc reports only where a
+        # file is compiled; `#[cfg(windows)]` files are never built on this runner.
+        run: |
+          python3 .github/scripts/check_module_visibility.py --self-test
+          python3 .github/scripts/check_module_visibility.py src
 
   rust-msrv:
     name: Rust 1.92.0

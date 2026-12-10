@@ -120,6 +120,10 @@ Therefore:
   `pub(super)`, and so does every type in its signature; moving `#[cfg(windows)]`
   items into a submodule turns a previously parent-visible item into a
   private one, which fails only on Windows.
+- `python3 .github/scripts/check_module_visibility.py src` runs in the
+  workflow-lint job as an early warning for exactly that class. Its docstring
+  states the rules and the limits of the text scan; it never replaces the
+  Windows compile or an absent/red Windows job.
 
 For a fuller local binding preflight, build/install the Python wheel and run
 `python -m unittest discover -s bindings/python/tests -p 'test_*.py'`; in
